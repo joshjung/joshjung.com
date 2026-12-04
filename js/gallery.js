@@ -17,15 +17,41 @@
     });
   }
 
+  // ---------- Back to top ----------
+  // A small button fixed to the top of the screen. It appears once the page has been scrolled
+  // a little, and scrolls back to the top when clicked (smoothly, unless motion is turned off).
+  (function () {
+    var SHOW_AFTER = 400; // px scrolled before the button appears
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'to-top';
+    btn.textContent = 'Back to top';
+    btn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+    document.body.appendChild(btn);
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      btn.classList.toggle('is-visible', window.scrollY > SHOW_AFTER);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+
   // ---------- Gallery ----------
   var gallery = document.getElementById('gallery');
   if (!gallery) return;
 
   // The home page sets data-featured so it only shows photos flagged "featured".
   var featuredOnly = gallery.hasAttribute('data-featured');
+  // Only the photography page has a thumbnail rail (<aside id="thumbs">).
+  var thumbs = featuredOnly ? null : document.getElementById('thumbs');
+  var figs = [];
   var photos = [];
   var current = -1;
-  var dialog, lbImg, lbCaption;
+  var dialog, zImg;
 
   function status(text) {
     var p = document.createElement('span');
@@ -56,11 +82,12 @@
     photos.forEach(function (p, i) {
       var fig = document.createElement('figure');
       fig.className = 'photo';
+      figs.push(fig);
 
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-label', 'View larger: ' + (p.title || p.alt || 'photo ' + (i + 1)));
-      btn.addEventListener('click', function () { open(i); });
+      btn.addEventListener('click', function (ev) { open(i, ev); });
 
       var img = document.createElement('img');
       img.src = p.src;
@@ -93,31 +120,135 @@
     });
 
     gallery.appendChild(frag);
+    if (thumbs) buildThumbs();
   }
 
-  // ---------- Lightbox ----------
+  // ---------- Thumbnail rail (photography page) ----------
+  // Thumbnail URL: the optional "thumb" field, else "-large.jpg" in src swapped for "-tn.jpg",
+  // else src itself.
+  function thumbUrl(p) {
+    return p.thumb || p.src.replace(/-large(\.jpe?g)$/i, '-tn$1');
+  }
+
+  function buildThumbs() {
+    var frag = document.createDocumentFragment();
+    var btns = [];
+
+    photos.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to ' + (p.title || p.alt || 'photo ' + (i + 1)));
+      // The photos reserve their space up front (width/height), so this lands in the right place
+      // even though the images further down haven't loaded yet.
+      b.addEventListener('click', function () {
+        figs[i].scrollIntoView({ block: 'start' });
+      });
+
+      var img = document.createElement('img');
+      img.src = thumbUrl(p);
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (p.width && p.height) {
+        img.width = 96;
+        img.height = Math.round(96 * p.height / p.width);
+      }
+
+      b.appendChild(img);
+      frag.appendChild(b);
+      btns.push(b);
+    });
+    thumbs.appendChild(frag);
+
+    // Highlight the thumbnail of the photo currently in view.
+    if (!('IntersectionObserver' in window)) return;
+    var active = -1;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = figs.indexOf(e.target);
+        if (i < 0 || i === active) return;
+        if (active >= 0) btns[active].removeAttribute('aria-current');
+        active = i;
+        btns[i].setAttribute('aria-current', 'true');
+
+        // Keep the active thumbnail visible inside the rail, without scrolling the page itself.
+        var top = btns[i].offsetTop;
+        var bottom = top + btns[i].offsetHeight;
+        if (top < thumbs.scrollTop) thumbs.scrollTop = top - 8;
+        else if (bottom > thumbs.scrollTop + thumbs.clientHeight) {
+          thumbs.scrollTop = bottom - thumbs.clientHeight + 8;
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' }); // a thin band near the middle of the screen
+    figs.forEach(function (f) { io.observe(f); });
+  }
+
+  // ---------- Zoom view ----------
+  // Clicking a photo shows it at full size (1 image pixel = 1 screen pixel). Moving the mouse pans
+  // across the whole photo: the left edge of the screen shows the left edge of the photo, the right
+  // edge shows the right edge, and the same from top to bottom (the outer 5% of the screen is a dead
+  // zone where you see the very edge). Click anywhere (or press Esc) to close.
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var fx = 0.5, fy = 0.5; // where the pointer is, as a fraction of the screen (0 to 1)
+  var px = 0.5, py = 0.5; // the view's current position, which eases toward fx, fy
+  var raf = 0;
+
+  function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
+
+  // The photo's edge is reached when the pointer is EDGE (5%) in from the screen edge, so you
+  // don't have to push the mouse all the way to the side of the window.
+  var EDGE = 0.05;
+  function reach(f) { return clamp01((f - EDGE) / (1 - 2 * EDGE)); }
+
+  // Move the photo so the part of it that matches (px, py) is on screen.
+  function place() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = zImg.naturalWidth, h = zImg.naturalHeight;
+    var x = w > vw ? -(w - vw) * px : (vw - w) / 2; // smaller than the screen: centre it
+    var y = h > vh ? -(h - vh) * py : (vh - h) / 2;
+    zImg.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+  }
+
+  function tick() {
+    raf = 0;
+    var k = REDUCED ? 1 : 0.18; // ease toward the pointer so the movement feels smooth
+    px += (fx - px) * k;
+    py += (fy - py) * k;
+    place();
+    if (Math.abs(fx - px) > 0.0005 || Math.abs(fy - py) > 0.0005) raf = window.requestAnimationFrame(tick);
+  }
+
+  function kick() { if (!raf) raf = window.requestAnimationFrame(tick); }
+
   function build() {
     if (dialog) return;
     dialog = document.createElement('dialog');
     dialog.className = 'lightbox';
-    dialog.setAttribute('aria-label', 'Photo viewer');
-    dialog.innerHTML =
-      '<img alt="">' +
-      '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
-      '<button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>' +
-      '<button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>' +
-      '<div class="lb-caption"></div>';
-    lbImg = dialog.querySelector('img');
-    lbCaption = dialog.querySelector('.lb-caption');
+    dialog.setAttribute('aria-label', 'Zoomed photo. Move the mouse to look around, click to close.');
+    dialog.innerHTML = '<img alt=""><div class="zoom-loading">Loading</div>';
+    zImg = dialog.querySelector('img');
 
-    dialog.querySelector('.lb-close').addEventListener('click', function () { dialog.close(); });
-    dialog.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
-    dialog.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
-    lbImg.addEventListener('click', function () { dialog.close(); });
+    zImg.addEventListener('load', function () {
+      dialog.classList.remove('is-loading');
+      place();
+    });
+
+    dialog.addEventListener('pointermove', function (e) {
+      fx = reach(e.clientX / window.innerWidth);
+      fy = reach(e.clientY / window.innerHeight);
+      kick();
+    });
+    dialog.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false }); // don't scroll the page behind
     dialog.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') show(current - 1);
       else if (e.key === 'ArrowRight') show(current + 1);
     });
+    dialog.addEventListener('close', function () {
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+    });
+    window.addEventListener('resize', function () { if (dialog.open) place(); });
     document.body.appendChild(dialog);
   }
 
@@ -125,25 +256,37 @@
     if (!photos.length) return;
     current = (i + photos.length) % photos.length;
     var p = photos[current];
-    // Use the optional "full" URL for the lightbox, otherwise the main image.
-    lbImg.src = p.full || p.src;
-    lbImg.alt = p.alt || p.title || '';
-    lbCaption.textContent = p.title || '';
-
-    // Warm the cache for the neighbours.
-    [current + 1, current - 1].forEach(function (n) {
-      var q = photos[(n + photos.length) % photos.length];
-      new Image().src = q.full || q.src;
-    });
+    // Use the optional "full" URL for the zoom view, otherwise the main image.
+    var url = p.full || p.src;
+    dialog.classList.add('is-loading');
+    zImg.alt = p.alt || p.title || '';
+    zImg.src = url;
+    if (zImg.complete && zImg.naturalWidth) { // already cached
+      dialog.classList.remove('is-loading');
+      place();
+    }
   }
 
-  function open(i) {
+  function open(i, ev) {
     if (typeof HTMLDialogElement === 'undefined') {
       window.open(photos[i].full || photos[i].src, '_blank');
       return;
     }
     build();
+
+    // Start by looking at the part of the photo that was clicked (the middle, for keyboard clicks).
+    var r = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect();
+    if (r && r.width && (ev.clientX || ev.clientY)) {
+      fx = clamp01((ev.clientX - r.left) / r.width);
+      fy = clamp01((ev.clientY - r.top) / r.height);
+    } else {
+      fx = fy = 0.5;
+    }
+    px = fx;
+    py = fy;
+
     show(i);
     dialog.showModal();
+    place();
   }
 })();

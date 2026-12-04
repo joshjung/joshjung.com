@@ -6,11 +6,16 @@
   --accent: #1a3a4a;
   --max-text: 40rem;
   --max-gallery: 1600px;
+  --thumbs-w: 7.5rem;
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* Every size on the site is in rem/em, so this scales all text. 106% is about 17px. */
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 106%;
+}
 
 body {
   margin: 0;
@@ -126,6 +131,7 @@ a { color: inherit; }
 .photo {
   margin: 0;
   padding: 0;
+  scroll-margin-top: 1rem; /* breathing room when a thumbnail scrolls here */
 }
 
 .photo button {
@@ -170,7 +176,98 @@ a { color: inherit; }
   color: var(--muted);
 }
 
-/* ---------- Lightbox ---------- */
+/* ---------- Thumbnail rail (photography page) ---------- */
+.thumbs { display: none; }
+
+@media (min-width: 900px) {
+  /* The rail is fixed to the left edge; the page content is centered in the space to its right. */
+  body.has-thumbs { padding-left: var(--thumbs-w); }
+
+  .thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--thumbs-w);
+    padding: 0.75rem 0.5rem;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    z-index: 5;
+    scrollbar-width: thin;
+  }
+
+  .thumbs:empty { display: none; }
+
+  .thumbs button {
+    flex: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 2px solid transparent;
+    background: #fff;
+    cursor: pointer;
+    opacity: 0.65;
+  }
+
+  .thumbs button:hover,
+  .thumbs button:focus-visible { opacity: 1; }
+
+  .thumbs button[aria-current="true"] {
+    opacity: 1;
+    border-color: var(--ink);
+  }
+
+  .thumbs img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 10;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  /* hidden until the page is scrolled; visibility also takes it out of the tab order */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -0.5rem);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.to-top:hover,
+.to-top:focus-visible { border-color: var(--ink); }
+
+/* On the photography page, center it over the content to the right of the thumbnail rail. */
+@media (min-width: 900px) {
+  body.has-thumbs .to-top { left: calc(50% + var(--thumbs-w) / 2); }
+}
+
+/* ---------- Zoom view ---------- */
+/* The photo is shown at its full size and panned with the mouse by js/gallery.js. */
 .lightbox {
   width: 100vw;
   max-width: 100vw;
@@ -180,54 +277,43 @@ a { color: inherit; }
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(0, 0, 0, 0.96);
+  overflow: hidden;
+  background: #000;
   color: #fff;
+  cursor: zoom-out;
+  touch-action: none;
 }
 
 .lightbox::backdrop { background: #000; }
 
-.lightbox[open] {
-  display: flex;
+.lightbox img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox.is-loading img { visibility: hidden; }
+
+.lightbox .zoom-loading {
+  position: absolute;
+  inset: 0;
+  display: none;
   align-items: center;
   justify-content: center;
+  color: #bbb;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.lightbox img {
-  max-width: 100vw;
-  max-height: 100vh;
-  max-height: 100dvh;
-  object-fit: contain;
-}
-
-.lightbox button {
-  position: absolute;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  font-size: 2.5rem;
-  line-height: 1;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  opacity: 0.7;
-}
-
-.lightbox button:hover,
-.lightbox button:focus-visible { opacity: 1; }
-
-.lightbox .lb-close { top: 0.25rem; right: 0.25rem; }
-.lightbox .lb-prev { left: 0; top: 50%; transform: translateY(-50%); }
-.lightbox .lb-next { right: 0; top: 50%; transform: translateY(-50%); }
-
-.lightbox .lb-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.75rem 1rem;
-  font-size: 0.9rem;
-  color: #ddd;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-}
+.lightbox.is-loading .zoom-loading { display: flex; }
 
 /* ---------- Text pages ---------- */
 .page {
@@ -281,5 +367,7 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .to-top { transition: opacity 0.2s, transform 0.2s, visibility 0.2s, border-color 0.15s; }
   .site-nav a, .banner, .button { transition: color 0.15s, border-color 0.15s, background 0.15s; }
 }

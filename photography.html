@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/gallery.js" defer></script>
 </head>
-<body>
+<body class="has-thumbs">
   <header class="site-header">
     <a class="site-title" href="index.html">Joshua Jung</a>
     <nav class="site-nav" aria-label="Main">
       <a href="photography.html" aria-current="page">Photography</a>
-      <a href="deliverance-star.html">Deliverance Star</a>
+      <a href="deliverance-star.html">Deliverance Star 📖</a>
       <a href="about.html">About Joshua</a>
     </nav>
   </header>
@@ -29,5 +29,9 @@
   </main>
 
   <footer class="site-footer">&copy; Joshua Jung</footer>
+
+  <!-- Fixed to the left edge by CSS. Kept at the end of the page so keyboard and screen-reader
+       users reach the menu and photos first. Filled in by js/gallery.js; shown at 900px wide and up. -->
+  <aside class="thumbs" id="thumbs" aria-label="Photo thumbnails"></aside>
 </body>
 </html>
