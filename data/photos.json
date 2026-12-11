@@ -891,5 +891,14 @@
 		"height": 1920,
 		"enabled": true,
 		"featured": true
+	},
+	{
+		"src": "https://joshjung.com/photos/_1298755-large.jpg",
+		"title": "Guadalupe Mountains National Park Sunset",
+		"alt": "Guadalupe Mountains National Park Sunset",
+		"width": 3840,
+		"height": 1536,
+		"enabled": true,
+		"featured": true
 	}
 ]
