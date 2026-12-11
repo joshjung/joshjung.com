@@ -900,5 +900,14 @@
 		"height": 1536,
 		"enabled": true,
 		"featured": true
+	},
+	{
+		"src": "https://joshjung.com/photos/_1485200-large.jpg",
+		"title": "Big Bend National Park, Texas sunrise from East Ridge",
+		"alt": "Big Bend National Park, Texas sunrise from East Ridge",
+		"width": 3840,
+		"height": 2559,
+		"enabled": true,
+		"featured": false
 	}
 ]
