@@ -48,8 +48,12 @@
   var featuredOnly = gallery.hasAttribute('data-featured');
   // Only the photography page has a thumbnail rail (<aside id="thumbs">).
   var thumbs = featuredOnly ? null : document.getElementById('thumbs');
+  // Only the photography page has a filter bar (<div id="filters">).
+  var filters = featuredOnly ? null : document.getElementById('filters');
   var figs = [];
-  var photos = [];
+  var all = [];    // every photo this page can show
+  var photos = []; // the ones showing now, after filtering
+  var thumbObserver = null;
   var current = -1;
   var dialog, zImg;
 
@@ -68,16 +72,96 @@
     .then(function (data) {
       // Home page (data-featured): photos with "featured": true.
       // Photography page: photos with "enabled": true. The two flags are independent.
-      photos = data.filter(function (p) {
+      all = photos = data.filter(function (p) {
         return featuredOnly ? p.featured : p.enabled;
       });
       if (!photos.length) { status('No photos yet.'); return; }
+      if (filters) buildFilters();
       render();
     })
     .catch(function () { status('Sorry, the photos could not be loaded.'); });
 
+  // ---------- Filter bar (photography page) ----------
+  // One row of buttons for categories and one for locations, built from the "categories" and
+  // "location" fields in photos.json. One of each can be on at a time, and they combine.
+  var chosen = { category: '', location: '' }; // '' means All
+
+  function tagsOf(p, kind) {
+    return kind === 'category' ? p.categories || [] : p.location ? [p.location] : [];
+  }
+
+  function matches(p) {
+    return ['category', 'location'].every(function (kind) {
+      return !chosen[kind] || tagsOf(p, kind).indexOf(chosen[kind]) >= 0;
+    });
+  }
+
+  function buildFilters() {
+    addFilterRow('category', 'Categories');
+    addFilterRow('location', 'Locations');
+    if (!filters.children.length) return;
+    filters.hidden = false;
+
+    // The bar's height varies with the screen width. The CSS uses it to keep photos and the
+    // "Back to top" button clear of the bar.
+    function measure() {
+      document.documentElement.style.setProperty('--filters-h', filters.offsetHeight + 'px');
+    }
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(filters);
+    else window.addEventListener('resize', measure);
+  }
+
+  function addFilterRow(kind, label) {
+    var counts = {};
+    all.forEach(function (p) {
+      tagsOf(p, kind).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    });
+    // Most photos first, then alphabetical.
+    var names = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b);
+    });
+    if (!names.length) return;
+
+    var row = document.createElement('div');
+    row.className = 'filter-row';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', label);
+    [''].concat(names).forEach(function (name) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name || 'All ' + label.toLowerCase();
+      b.setAttribute('data-kind', kind);
+      b.setAttribute('data-value', name);
+      b.setAttribute('aria-pressed', String(!name));
+      b.addEventListener('click', function () { choose(kind, name); });
+      row.appendChild(b);
+    });
+    filters.appendChild(row);
+  }
+
+  function choose(kind, name) {
+    if (chosen[kind] === name) return;
+    chosen[kind] = name;
+    // If nothing matches both choices, keep the new one and reset the other to All.
+    if (!all.some(matches)) chosen[kind === 'category' ? 'location' : 'category'] = '';
+    photos = all.filter(matches);
+
+    filters.querySelectorAll('button').forEach(function (b) {
+      var on = chosen[b.getAttribute('data-kind')] === b.getAttribute('data-value');
+      b.setAttribute('aria-pressed', String(on));
+    });
+    render();
+
+    // If the page was scrolled into the photos, start the new set from its first photo.
+    var top = gallery.getBoundingClientRect().top + window.scrollY - filters.offsetHeight - 16;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'instant' });
+  }
+
   function render() {
     var frag = document.createDocumentFragment();
+    gallery.textContent = '';
+    figs = [];
 
     photos.forEach(function (p, i) {
       var fig = document.createElement('figure');
@@ -131,6 +215,9 @@
   }
 
   function buildThumbs() {
+    if (thumbObserver) thumbObserver.disconnect();
+    thumbs.textContent = '';
+    thumbs.scrollTop = 0;
     var frag = document.createDocumentFragment();
     var btns = [];
 
@@ -163,7 +250,7 @@
     // Highlight the thumbnail of the photo currently in view.
     if (!('IntersectionObserver' in window)) return;
     var active = -1;
-    var io = new IntersectionObserver(function (entries) {
+    thumbObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var i = figs.indexOf(e.target);
@@ -181,7 +268,7 @@
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' }); // a thin band near the middle of the screen
-    figs.forEach(function (f) { io.observe(f); });
+    figs.forEach(function (f) { thumbObserver.observe(f); });
   }
 
   // ---------- Zoom view ----------

@@ -38,12 +38,15 @@ Then list them in `data/photos.json`, in display order. For now `src` points at 
   "width": 3000,
   "height": 2000,
   "enabled": true,
-  "featured": true
+  "featured": true,
+  "categories": ["Landscapes"],
+  "location": "Colorado"
 }
 ```
 
 - `enabled`: when `true`, the photo appears on the photography page. Missing or `false` means it is not shown there.
 - `featured`: when `true`, the photo appears on the home page. The two flags are independent: a photo can be featured without being enabled, and the other way round.
+- `categories` (a list) and `location` (one name) are optional and drive the filter bar on the photography page. Any name works: a button appears for each one used by an enabled photo. Spell names the same way every time.
 - `src`, `width`, `height` are required. Width and height must be those of the `src` file; they reserve space so the page doesn't jump while loading. `sips -g pixelWidth -g pixelHeight file.jpg` prints them on macOS.
 - `title` is shown as a caption. `alt` is the image description for screen readers; it falls back to `title`.
 - `srcset` is optional. If you upload resized copies, the browser picks the right one for the screen.

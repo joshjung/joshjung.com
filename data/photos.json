@@ -6,7 +6,9 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1012054-large.jpg",
@@ -15,7 +17,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089034-large.jpg",
@@ -24,7 +28,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089046-large.jpg",
@@ -33,7 +39,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089446-large.jpg",
@@ -42,7 +50,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089465-large.jpg",
@@ -51,7 +61,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089489-large.jpg",
@@ -60,7 +72,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089542-large.jpg",
@@ -69,7 +83,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089567-large.jpg",
@@ -78,7 +94,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1089671-large.jpg",
@@ -87,7 +105,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1110744-large.jpg",
@@ -96,7 +116,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1121177-large.jpg",
@@ -105,7 +127,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Insects & Spiders"],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1121465-large.jpg",
@@ -114,7 +138,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1154068-large.jpg",
@@ -123,7 +149,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1154483-large.jpg",
@@ -132,7 +160,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1165220-large.jpg",
@@ -141,7 +171,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1165362-large.jpg",
@@ -150,7 +182,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1165725-large.jpg",
@@ -159,7 +193,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1165780-large.jpg",
@@ -168,7 +204,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1166020-large.jpg",
@@ -177,7 +215,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1176366-large.jpg",
@@ -186,7 +226,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1176594-large.jpg",
@@ -195,7 +237,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Birds"],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1176896-large.jpg",
@@ -204,7 +248,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1187544-large.jpg",
@@ -213,7 +259,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1187829-large.jpg",
@@ -222,7 +270,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1187875-large.jpg",
@@ -231,7 +281,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1198662-large.jpg",
@@ -240,7 +292,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1209733-large.jpg",
@@ -249,7 +303,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1209756-large.jpg",
@@ -258,7 +314,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1209921-large.jpg",
@@ -267,7 +325,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230253-large.jpg",
@@ -276,7 +336,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230362-large.jpg",
@@ -285,7 +347,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230393-large.jpg",
@@ -294,7 +358,9 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230418-large.jpg",
@@ -303,7 +369,9 @@
 		"width": 3840,
 		"height": 2159,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230577-large.jpg",
@@ -312,7 +380,9 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230601-large.jpg",
@@ -321,7 +391,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230707-large.jpg",
@@ -330,7 +402,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1230810-large.jpg",
@@ -339,7 +413,9 @@
 		"width": 3840,
 		"height": 2159,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1375400-large.jpg",
@@ -348,7 +424,9 @@
 		"width": 3464,
 		"height": 2309,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1375416-large.jpg",
@@ -357,7 +435,9 @@
 		"width": 3439,
 		"height": 2293,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1375526-large.jpg",
@@ -366,7 +446,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1375626-large.jpg",
@@ -375,7 +457,9 @@
 		"width": 3737,
 		"height": 2491,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1385755-large.jpg",
@@ -384,7 +468,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1209525-large.jpg",
@@ -393,7 +479,9 @@
 		"width": 3840,
 		"height": 2159,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1209542-large.jpg",
@@ -402,7 +490,9 @@
 		"width": 2048,
 		"height": 1365,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1209612-large.jpg",
@@ -411,7 +501,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1209630-large.jpg",
@@ -420,7 +512,9 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242162-large.jpg",
@@ -429,7 +523,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242163-large.jpg",
@@ -438,7 +534,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242238-large.jpg",
@@ -447,7 +545,9 @@
 		"width": 2664,
 		"height": 1776,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242259-large.jpg",
@@ -456,7 +556,9 @@
 		"width": 3831,
 		"height": 2554,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242281-large.jpg",
@@ -465,7 +567,9 @@
 		"width": 3067,
 		"height": 2045,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242319-large.jpg",
@@ -474,7 +578,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242331-large.jpg",
@@ -483,7 +589,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242340-large.jpg",
@@ -492,7 +600,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242385-large.jpg",
@@ -501,7 +611,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242407-large.jpg",
@@ -510,7 +622,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Arizona"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1320723-large.jpg",
@@ -519,7 +633,9 @@
 		"width": 3828,
 		"height": 2552,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1320961-large.jpg",
@@ -528,7 +644,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1320992-large.jpg",
@@ -537,7 +655,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331150-large.jpg",
@@ -546,7 +666,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "South Dakota"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331196-large.jpg",
@@ -555,7 +677,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331211-large.jpg",
@@ -564,7 +688,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331349-large.jpg",
@@ -573,7 +699,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331359-large.jpg",
@@ -582,7 +710,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331374-large.jpg",
@@ -591,7 +721,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331409-large.jpg",
@@ -600,7 +732,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331428-large.jpg",
@@ -609,7 +743,9 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1331441-large.jpg",
@@ -618,7 +754,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352655-large.jpg",
@@ -627,7 +765,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352674-large.jpg",
@@ -636,7 +776,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352697-large.jpg",
@@ -645,7 +787,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352701-large.jpg",
@@ -654,7 +798,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352711-large.jpg",
@@ -663,7 +809,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352733-large.jpg",
@@ -672,7 +820,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352840-large.jpg",
@@ -681,7 +831,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352871-large.jpg",
@@ -690,7 +842,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352876-large.jpg",
@@ -699,7 +853,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352899-large.jpg",
@@ -708,7 +864,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352908-large.jpg",
@@ -717,7 +875,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1852973-2-2-large.jpg",
@@ -726,7 +886,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/white-sands-wide.png",
@@ -735,7 +897,9 @@
 		"width": 7719,
 		"height": 2573,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/P1012959-large.jpg",
@@ -744,7 +908,9 @@
 		"width": 3840,
 		"height": 2418,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1549309-large.jpg",
@@ -753,7 +919,9 @@
 		"width": 3840,
 		"height": 2627,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "New Mexico"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1242407-2-large.jpg",
@@ -762,7 +930,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Arizona"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1474628-large.jpg",
@@ -771,7 +941,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1602889-large.jpg",
@@ -780,7 +952,9 @@
 		"width": 3754,
 		"height": 2503,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife"],
+		"location": "Wyoming"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1646741-large.jpg",
@@ -789,7 +963,9 @@
 		"width": 3840,
 		"height": 2838,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1646996-Duplicate-large.jpg",
@@ -798,7 +974,9 @@
 		"width": 3840,
 		"height": 2838,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1658845-large.jpg",
@@ -807,7 +985,9 @@
 		"width": 3840,
 		"height": 1280,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1767899-large.jpg",
@@ -816,7 +996,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1853004-Duplicate-large.jpg",
@@ -825,7 +1007,9 @@
 		"width": 3840,
 		"height": 1280,
 		"enabled": false,
-		"featured": true
+		"featured": true,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1014393-large.jpg",
@@ -834,7 +1018,9 @@
 		"width": 3840,
 		"height": 1280,
 		"enabled": false,
-		"featured": true
+		"featured": true,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1014848-large.jpg",
@@ -843,7 +1029,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Birds"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1048192-large.jpg",
@@ -852,7 +1040,9 @@
 		"width": 3840,
 		"height": 1919,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "New Mexico"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1375416-2-large.jpg",
@@ -861,7 +1051,9 @@
 		"width": 2975,
 		"height": 1488,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Birds"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1853312-large.jpg",
@@ -870,7 +1062,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1853313-large.jpg",
@@ -879,7 +1073,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1397705-large.jpg",
@@ -888,7 +1084,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": true
+		"featured": true,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1298755-large.jpg",
@@ -897,7 +1095,9 @@
 		"width": 3840,
 		"height": 1536,
 		"enabled": true,
-		"featured": true
+		"featured": true,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1485200-large.jpg",
@@ -906,7 +1106,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1059009-large.jpg",
@@ -915,7 +1117,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife"],
+		"location": "New Mexico"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1032841-large.jpg",
@@ -924,7 +1128,9 @@
 		"width": 2946,
 		"height": 1964,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Insects & Spiders"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1055741-large.jpg",
@@ -933,7 +1139,9 @@
 		"width": 3840,
 		"height": 2880,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Insects & Spiders"],
+		"location": "Wisconsin"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1055770-large.jpg",
@@ -942,7 +1150,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Insects & Spiders"],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1209539-large.jpg",
@@ -951,7 +1161,9 @@
 		"width": 3840,
 		"height": 2627,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1288458-large.jpg",
@@ -960,7 +1172,9 @@
 		"width": 3840,
 		"height": 2159,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1352646-large.jpg",
@@ -969,7 +1183,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": false,
-		"featured": false
+		"featured": false,
+		"categories": [],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1659456-large.jpg",
@@ -978,7 +1194,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Birds"],
+		"location": "Kansas"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1659679-large.jpg",
@@ -987,7 +1205,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife", "Birds"],
+		"location": ""
 	},
 	{
 		"src": "https://joshjung.com/photos/_1853312-2-large.jpg",
@@ -996,7 +1216,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/P1015093-large.jpg",
@@ -1005,7 +1227,9 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1602637-large.jpg",
@@ -1014,7 +1238,9 @@
 		"width": 3840,
 		"height": 2560,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Wildlife"],
+		"location": "Wyoming"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1635485-large.jpg",
@@ -1023,7 +1249,9 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Wyoming"
 	},
 	{
 		"src": "https://joshjung.com/photos/_1768356-large.jpg",
@@ -1032,6 +1260,8 @@
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
-		"featured": false
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas"
 	}
 ]

@@ -7,6 +7,7 @@
   --max-text: 40rem;
   --max-gallery: 1600px;
   --thumbs-w: 7.5rem;
+  --filters-h: 0px; /* set by js/gallery.js on the photography page */
 }
 
 * { box-sizing: border-box; }
@@ -131,7 +132,7 @@ a { color: inherit; }
 .photo {
   margin: 0;
   padding: 0;
-  scroll-margin-top: 1rem; /* breathing room when a thumbnail scrolls here */
+  scroll-margin-top: calc(var(--filters-h) + 1rem); /* breathing room when a thumbnail scrolls here */
 }
 
 .photo button {
@@ -174,6 +175,57 @@ a { color: inherit; }
   display: block;
   padding: 2rem 1rem;
   color: var(--muted);
+}
+
+/* ---------- Filter bar (photography page) ---------- */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.filters[hidden] { display: none; }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.25rem;
+}
+
+.filter-row button {
+  flex: none;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.filter-row button:hover { color: var(--ink); }
+
+.filter-row button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* On small screens each row stays on one line and scrolls sideways, so the bar stays short. */
+@media (max-width: 600px) {
+  .filter-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row button { padding: 0.5rem 0; }
 }
 
 /* ---------- Thumbnail rail (photography page) ---------- */
@@ -232,7 +284,7 @@ a { color: inherit; }
 /* ---------- Back to top ---------- */
 .to-top {
   position: fixed;
-  top: 0.75rem;
+  top: calc(var(--filters-h) + 0.75rem);
   left: 50%;
   z-index: 10;
   margin: 0;
