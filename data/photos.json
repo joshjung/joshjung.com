@@ -616,17 +616,6 @@
 		"location": ""
 	},
 	{
-		"src": "https://joshjung.com/photos/_1242407-large.jpg",
-		"title": "Saguaro National Park, Arizona",
-		"alt": "",
-		"width": 3840,
-		"height": 2559,
-		"enabled": false,
-		"featured": false,
-		"categories": ["Landscapes"],
-		"location": "Arizona"
-	},
-	{
 		"src": "https://joshjung.com/photos/_1320723-large.jpg",
 		"title": "",
 		"alt": "",
@@ -931,7 +920,7 @@
 		"height": 1920,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "Popular"],
 		"location": "Arizona"
 	},
 	{
@@ -986,7 +975,7 @@
 		"height": 2838,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "Popular"],
 		"location": "Colorado"
 	},
 	{
@@ -1017,9 +1006,9 @@
 		"alt": "Longs Peak, shot from Kelso Ridge 40 miles away at sunrise",
 		"width": 3840,
 		"height": 1280,
-		"enabled": false,
+		"enabled": true,
 		"featured": true,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "Popular"],
 		"location": "Colorado"
 	},
 	{
@@ -1028,7 +1017,7 @@
 		"alt": "Ruby Peak, Colorado from the slopes of East Beckwith",
 		"width": 3840,
 		"height": 1280,
-		"enabled": false,
+		"enabled": true,
 		"featured": true,
 		"categories": ["Landscapes"],
 		"location": "Colorado"
