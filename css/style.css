@@ -251,7 +251,8 @@ a { color: inherit; }
   text-underline-offset: 0.3em;
 }
 
-/* On small screens each row stays on one line and scrolls sideways, so the bar stays short. */
+/* On small screens each row stays on one line and scrolls sideways, so the bar stays short.
+   Scrolling down hides the bar completely; scrolling back up reveals it. */
 @media (max-width: 600px) {
   .filter-row {
     flex-wrap: nowrap;
@@ -261,6 +262,14 @@ a { color: inherit; }
   }
   .filter-row::-webkit-scrollbar { display: none; }
   .filter-row button { padding: 0.5rem 0; }
+
+  body.filters-hidden .filters {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  body.filters-hidden .to-top {
+    top: 0.75rem;
+  }
 }
 
 /* ---------- Thumbnail rail (photography page) ---------- */
@@ -455,6 +464,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .to-top { transition: opacity 0.2s, transform 0.2s, visibility 0.2s, border-color 0.15s; }
+  .to-top { transition: opacity 0.2s, transform 0.2s, visibility 0.2s, border-color 0.15s, top 0.2s; }
+  .filters { transition: transform 0.2s; }
   .site-nav a, .banner, .button { transition: color 0.15s, border-color 0.15s, background 0.15s; }
 }

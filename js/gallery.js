@@ -79,8 +79,45 @@
       if (!photos.length) { status('No photos yet.'); return; }
       if (filters) buildFilters();
       render();
+      if (!featuredOnly) {
+        jumpToHash();
+        window.addEventListener('hashchange', jumpToHash);
+      }
     })
     .catch(function () { status('Sorry, the photos could not be loaded.'); });
+
+  // Stable ID from the photo's filename without "-large" or extension (e.g. "P1139760"),
+  // so links like photography.html#P1139760 keep working even if photos are reordered.
+  function photoId(p) {
+    return p.src.split('/').pop().replace(/-large(?=\.[^.]+$)/i, '').replace(/\.[^.]+$/, '');
+  }
+
+  function setHash(p) {
+    if (featuredOnly || !p) return;
+    var hash = '#' + encodeURIComponent(photoId(p));
+    if (window.location.hash !== hash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', hash);
+    }
+  }
+
+  function jumpToHash() {
+    var raw = window.location.hash.replace(/^#/, '');
+    if (!raw) return;
+    var id;
+    try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
+    var el = document.getElementById(id);
+    if (!el && filters && all.some(function (p) { return photoId(p) === id; })) {
+      // Photo is hidden by an active filter; reset filters so the direct link still works.
+      KINDS.forEach(function (k) { chosen[k] = ''; });
+      photos = all;
+      filters.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(!b.getAttribute('data-value')));
+      });
+      render();
+      el = document.getElementById(id);
+    }
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
 
   // ---------- Filter bar (photography page) ----------
   // Rows of buttons for categories, locations, and collections, built from the "categories",
@@ -115,6 +152,25 @@
     measure();
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(filters);
     else window.addEventListener('resize', measure);
+
+    // On mobile (styled at max-width: 600px), hide the filter bar while scrolling down and
+    // show it again as soon as the user scrolls back up.
+    var lastY = window.scrollY;
+    var hideTick = false;
+    function updateBar() {
+      hideTick = false;
+      var y = Math.max(0, window.scrollY);
+      var dy = y - lastY;
+      if (y <= 10 || dy < -6) {
+        document.body.classList.remove('filters-hidden');
+      } else if (dy > 6 && filters.getBoundingClientRect().top <= 1) {
+        document.body.classList.add('filters-hidden');
+      }
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!hideTick) { hideTick = true; window.requestAnimationFrame(updateBar); }
+    }, { passive: true });
   }
 
   function addFilterRow(kind, label) {
@@ -182,6 +238,7 @@
     photos.forEach(function (p, i) {
       var fig = document.createElement('figure');
       fig.className = 'photo';
+      if (!featuredOnly) fig.id = photoId(p);
       if (p.width && p.height) {
         fig.style.setProperty('--ratio', (p.width / p.height).toFixed(4));
       }
@@ -290,6 +347,7 @@
       // even though the images further down haven't loaded yet. Jump directly if the photo is
       // more than a screen away so we don't scroll past (and trigger loading for) every photo in between.
       b.addEventListener('click', function () {
+        setHash(p);
         var dist = Math.abs(figs[i].getBoundingClientRect().top);
         figs[i].scrollIntoView({
           block: 'start',
@@ -409,6 +467,7 @@
     if (!photos.length) return;
     current = (i + photos.length) % photos.length;
     var p = photos[current];
+    setHash(p);
     // Use the optional "full" URL for the zoom view, otherwise the main image.
     var url = p.full || p.src;
     dialog.classList.add('is-loading');
