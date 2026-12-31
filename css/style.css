@@ -8,6 +8,8 @@
   --max-gallery: 1600px;
   --thumbs-w: 7.5rem;
   --filters-h: 0px; /* set by js/gallery.js on the photography page */
+  /* Max height for a photo so it and its caption fit below the sticky filter bar. */
+  --photo-max-h: max(240px, calc(100dvh - var(--filters-h) - 5.5rem));
 }
 
 * { box-sizing: border-box; }
@@ -130,7 +132,9 @@ a { color: inherit; }
 }
 
 .photo {
-  margin: 0;
+  width: 100%;
+  max-width: calc(var(--photo-max-h) * var(--ratio, 1.5));
+  margin: 0 auto;
   padding: 0;
   scroll-margin-top: calc(var(--filters-h) + 1rem); /* breathing room when a thumbnail scrolls here */
 }
@@ -161,6 +165,26 @@ a { color: inherit; }
   inset: 0;
   height: 100%;
   background: none;
+}
+
+.photo .photo-name {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  z-index: 2;
+  padding: 0.1rem 0.35rem;
+  background: #fff;
+  color: #000;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.photo button:hover .photo-name,
+.photo button:focus-visible .photo-name {
+  opacity: 1;
 }
 
 .photo figcaption {

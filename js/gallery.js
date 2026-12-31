@@ -182,6 +182,9 @@
     photos.forEach(function (p, i) {
       var fig = document.createElement('figure');
       fig.className = 'photo';
+      if (p.width && p.height) {
+        fig.style.setProperty('--ratio', (p.width / p.height).toFixed(4));
+      }
       figs.push(fig);
 
       var btn = document.createElement('button');
@@ -216,6 +219,13 @@
       }
 
       btn.appendChild(img);
+
+      var name = document.createElement('span');
+      name.className = 'photo-name';
+      name.setAttribute('aria-hidden', 'true');
+      name.textContent = p.src.split('/').pop().replace(/-large(\.jpe?g)$/i, '$1');
+      btn.appendChild(name);
+
       fig.appendChild(btn);
 
       if (p.title) {
