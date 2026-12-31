@@ -1194,7 +1194,7 @@
 		"width": 3840,
 		"height": 1536,
 		"enabled": true,
-		"featured": true,
+		"featured": false,
 		"categories": ["Landscapes"],
 		"location": "Texas",
 		"collection": ""
@@ -1386,7 +1386,7 @@
 		"width": 3840,
 		"height": 1920,
 		"enabled": true,
-		"featured": false,
+		"featured": true,
 		"categories": ["Wildlife", "Birds"],
 		"location": "Kansas",
 		"collection": "Quivera"
@@ -1578,7 +1578,7 @@
 		"width": 3840,
 		"height": 2160,
 		"enabled": true,
-		"featured": false,
+		"featured": true,
 		"categories": ["Wildlife", "Birds"],
 		"location": "Texas",
 		"collection": ""

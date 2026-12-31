@@ -23,14 +23,8 @@ EXCLUDES=(
   --exclude ".DS_Store"
 )
 
-echo "Uploading static assets (cached 1 day)..."
+echo "Uploading site files (always revalidated by browsers)..."
 aws s3 sync . "s3://$BUCKET/" --region "$REGION" "${EXCLUDES[@]}" \
-  --exclude "*.html" \
-  --cache-control "public, max-age=86400"
-
-echo "Uploading HTML (always revalidated)..."
-aws s3 sync . "s3://$BUCKET/" --region "$REGION" "${EXCLUDES[@]}" \
-  --exclude "*" --include "*.html" \
   --cache-control "no-cache"
 
 echo "Clearing CloudFront cache..."
