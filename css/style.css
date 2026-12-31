@@ -152,6 +152,17 @@ a { color: inherit; }
   background: #fff;
 }
 
+/* The full-resolution copy, laid over the medium one by js/gallery.js. No background, so the
+   medium copy shows through until this one is painted. */
+.photo button { position: relative; }
+
+.photo .photo-large {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: none;
+}
+
 .photo figcaption {
   padding: 0.5rem 0 0.75rem;
   color: var(--muted);

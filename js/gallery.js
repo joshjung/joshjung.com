@@ -54,6 +54,7 @@
   var all = [];    // every photo this page can show
   var photos = []; // the ones showing now, after filtering
   var thumbObserver = null;
+  var upgradeObserver = null;
   var current = -1;
   var dialog, zImg;
 
@@ -82,16 +83,19 @@
     .catch(function () { status('Sorry, the photos could not be loaded.'); });
 
   // ---------- Filter bar (photography page) ----------
-  // One row of buttons for categories and one for locations, built from the "categories" and
-  // "location" fields in photos.json. One of each can be on at a time, and they combine.
-  var chosen = { category: '', location: '' }; // '' means All
+  // Rows of buttons for categories, locations, and collections, built from the "categories",
+  // "location", and "collection" fields in photos.json. One of each can be on at a time, and they combine.
+  var KINDS = ['category', 'location', 'collection'];
+  var chosen = { category: '', location: '', collection: '' }; // '' means All
 
   function tagsOf(p, kind) {
-    return kind === 'category' ? p.categories || [] : p.location ? [p.location] : [];
+    if (kind === 'category') return p.categories || [];
+    if (kind === 'location') return p.location ? [p.location] : [];
+    return p.collection ? [p.collection] : [];
   }
 
   function matches(p) {
-    return ['category', 'location'].every(function (kind) {
+    return KINDS.every(function (kind) {
       return !chosen[kind] || tagsOf(p, kind).indexOf(chosen[kind]) >= 0;
     });
   }
@@ -99,6 +103,7 @@
   function buildFilters() {
     addFilterRow('category', 'Categories');
     addFilterRow('location', 'Locations');
+    addFilterRow('collection', 'Collections');
     if (!filters.children.length) return;
     filters.hidden = false;
 
@@ -143,8 +148,10 @@
   function choose(kind, name) {
     if (chosen[kind] === name) return;
     chosen[kind] = name;
-    // If nothing matches both choices, keep the new one and reset the other to All.
-    if (!all.some(matches)) chosen[kind === 'category' ? 'location' : 'category'] = '';
+    // If nothing matches the combined choices, keep the new one and reset the others to All.
+    if (!all.some(matches)) {
+      KINDS.forEach(function (k) { if (k !== kind) chosen[k] = ''; });
+    }
     photos = all.filter(matches);
 
     filters.querySelectorAll('button').forEach(function (b) {
@@ -158,10 +165,19 @@
     if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'instant' });
   }
 
+  // Lower-resolution preview URL: the optional "medium" field, else "-large.jpg" swapped for "-medium.jpg".
+  function mediumUrl(p) {
+    return p.medium || p.src.replace(/-large(\.jpe?g)$/i, '-medium$1');
+  }
+
   function render() {
+    if (upgradeObserver) { upgradeObserver.disconnect(); upgradeObserver = null; }
     var frag = document.createDocumentFragment();
     gallery.textContent = '';
     figs = [];
+
+    var canUpgrade = 'IntersectionObserver' in window;
+    var toUpgrade = [];
 
     photos.forEach(function (p, i) {
       var fig = document.createElement('figure');
@@ -174,10 +190,17 @@
       btn.addEventListener('click', function (ev) { open(i, ev); });
 
       var img = document.createElement('img');
-      img.src = p.src;
-      if (p.srcset) {
-        img.srcset = p.srcset;
-        img.sizes = p.sizes || SIZES;
+      var med = mediumUrl(p);
+      if (canUpgrade && !p.srcset && med !== p.src) {
+        img.src = med;
+        img.setAttribute('data-full-src', p.src);
+        toUpgrade.push(img);
+      } else {
+        img.src = p.src;
+        if (p.srcset) {
+          img.srcset = p.srcset;
+          img.sizes = p.sizes || SIZES;
+        }
       }
       img.alt = p.alt || p.title || '';
       if (p.width && p.height) {
@@ -204,6 +227,34 @@
     });
 
     gallery.appendChild(frag);
+
+    // Load -large once a photo is at least 25% visible in the viewport. It is laid on top of the
+    // -medium copy, which stays in place: changing the src of a visible image makes it flicker.
+    if (toUpgrade.length) {
+      upgradeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || e.intersectionRatio < 0.25) return;
+          var img = e.target;
+          var fullSrc = img.getAttribute('data-full-src');
+          upgradeObserver.unobserve(img);
+          if (!fullSrc) return;
+          img.removeAttribute('data-full-src');
+          var large = new Image();
+          large.className = 'photo-large';
+          large.alt = ''; // the -medium image underneath already carries the description
+          large.decoding = 'async';
+          function reveal() { if (img.isConnected) img.parentNode.appendChild(large); }
+          large.onload = function () {
+            // Decode before showing it. If decode() fails or is missing, show it anyway.
+            if (large.decode) large.decode().then(reveal, reveal);
+            else reveal();
+          };
+          large.src = fullSrc;
+        });
+      }, { threshold: 0.25 });
+      toUpgrade.forEach(function (img) { upgradeObserver.observe(img); });
+    }
+
     if (thumbs) buildThumbs();
   }
 
@@ -226,9 +277,14 @@
       b.type = 'button';
       b.setAttribute('aria-label', 'Go to ' + (p.title || p.alt || 'photo ' + (i + 1)));
       // The photos reserve their space up front (width/height), so this lands in the right place
-      // even though the images further down haven't loaded yet.
+      // even though the images further down haven't loaded yet. Jump directly if the photo is
+      // more than a screen away so we don't scroll past (and trigger loading for) every photo in between.
       b.addEventListener('click', function () {
-        figs[i].scrollIntoView({ block: 'start' });
+        var dist = Math.abs(figs[i].getBoundingClientRect().top);
+        figs[i].scrollIntoView({
+          block: 'start',
+          behavior: dist > window.innerHeight ? 'instant' : 'auto'
+        });
       });
 
       var img = document.createElement('img');
