@@ -74,6 +74,30 @@ a { color: inherit; }
   border-bottom-color: var(--ink);
 }
 
+.site-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.site-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.site-social svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex: none;
+}
+
 /* ---------- Coming-soon banner ---------- */
 .banner {
   display: inline-flex;
