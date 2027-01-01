@@ -396,68 +396,106 @@
   }
 
   // ---------- Zoom view ----------
-  // Clicking a photo shows it at full size (1 image pixel = 1 screen pixel). Moving the mouse pans
-  // across the whole photo: the left edge of the screen shows the left edge of the photo, the right
-  // edge shows the right edge, and the same from top to bottom (the outer 5% of the screen is a dead
-  // zone where you see the very edge). Click anywhere (or press Esc) to close.
-  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var fx = 0.5, fy = 0.5; // where the pointer is, as a fraction of the screen (0 to 1)
-  var px = 0.5, py = 0.5; // the view's current position, which eases toward fx, fy
-  var raf = 0;
+  // Clicking a photo shows it at full size (1 image pixel = 1 screen pixel). Click and drag to pan
+  // around the photo; click without dragging (or press Esc) to close.
+  var zx = 0, zy = 0;         // current image offset in px
+  var startFx = 0.5, startFy = 0.5; // initial fractional focus when a photo opens
+  var needsInit = true;
+  var dragging = false, moved = false;
+  var dragX = 0, dragY = 0, origX = 0, origY = 0;
 
   function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
 
-  // The photo's edge is reached when the pointer is EDGE (5%) in from the screen edge, so you
-  // don't have to push the mouse all the way to the side of the window.
-  var EDGE = 0.05;
-  function reach(f) { return clamp01((f - EDGE) / (1 - 2 * EDGE)); }
+  function clampPos() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = zImg.naturalWidth, h = zImg.naturalHeight;
+    if (!w || !h) return;
+    zx = w > vw ? Math.min(0, Math.max(vw - w, zx)) : (vw - w) / 2;
+    zy = h > vh ? Math.min(0, Math.max(vh - h, zy)) : (vh - h) / 2;
+  }
 
-  // Move the photo so the part of it that matches (px, py) is on screen.
   function place() {
     var vw = window.innerWidth, vh = window.innerHeight;
     var w = zImg.naturalWidth, h = zImg.naturalHeight;
-    var x = w > vw ? -(w - vw) * px : (vw - w) / 2; // smaller than the screen: centre it
-    var y = h > vh ? -(h - vh) * py : (vh - h) / 2;
-    zImg.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    if (!w || !h) return;
+    if (needsInit) {
+      zx = w > vw ? -(w - vw) * startFx : (vw - w) / 2;
+      zy = h > vh ? -(h - vh) * startFy : (vh - h) / 2;
+      needsInit = false;
+    } else {
+      clampPos();
+    }
+    zImg.style.transform = 'translate3d(' + zx + 'px,' + zy + 'px,0)';
   }
-
-  function tick() {
-    raf = 0;
-    var k = REDUCED ? 1 : 0.18; // ease toward the pointer so the movement feels smooth
-    px += (fx - px) * k;
-    py += (fy - py) * k;
-    place();
-    if (Math.abs(fx - px) > 0.0005 || Math.abs(fy - py) > 0.0005) raf = window.requestAnimationFrame(tick);
-  }
-
-  function kick() { if (!raf) raf = window.requestAnimationFrame(tick); }
 
   function build() {
     if (dialog) return;
     dialog = document.createElement('dialog');
     dialog.className = 'lightbox';
-    dialog.setAttribute('aria-label', 'Zoomed photo. Move the mouse to look around, click to close.');
-    dialog.innerHTML = '<img alt=""><div class="zoom-loading">Loading</div>';
+    dialog.setAttribute('aria-label', 'Zoomed photo. Click and drag to pan, click to close.');
+    dialog.innerHTML = '<img alt=""><div class="zoom-loading">Loading</div><button type="button" class="zoom-close">Close</button>';
     zImg = dialog.querySelector('img');
+    var zClose = dialog.querySelector('.zoom-close');
+
+    zClose.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    zClose.addEventListener('click', function (e) {
+      e.stopPropagation();
+      dialog.close();
+    });
 
     zImg.addEventListener('load', function () {
       dialog.classList.remove('is-loading');
       place();
     });
 
-    dialog.addEventListener('pointermove', function (e) {
-      fx = reach(e.clientX / window.innerWidth);
-      fy = reach(e.clientY / window.innerHeight);
-      kick();
+    dialog.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      moved = false;
+      dragX = e.clientX;
+      dragY = e.clientY;
+      origX = zx;
+      origY = zy;
+      dialog.classList.add('is-dragging');
+      if (dialog.setPointerCapture) dialog.setPointerCapture(e.pointerId);
     });
-    dialog.addEventListener('click', function () { dialog.close(); });
+
+    dialog.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - dragX;
+      var dy = e.clientY - dragY;
+      if (!moved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) moved = true;
+      if (moved) {
+        zx = origX + dx;
+        zy = origY + dy;
+        place();
+      }
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      dialog.classList.remove('is-dragging');
+      if (dialog.releasePointerCapture && e && e.pointerId != null) {
+        try { dialog.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    dialog.addEventListener('pointerup', endDrag);
+    dialog.addEventListener('pointercancel', endDrag);
+
+    dialog.addEventListener('click', function () {
+      if (moved) { moved = false; return; }
+      dialog.close();
+    });
     dialog.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false }); // don't scroll the page behind
     dialog.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') show(current - 1);
-      else if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') { startFx = startFy = 0.5; show(current - 1); }
+      else if (e.key === 'ArrowRight') { startFx = startFy = 0.5; show(current + 1); }
     });
     dialog.addEventListener('close', function () {
-      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      dragging = false;
+      moved = false;
+      dialog.classList.remove('is-dragging');
     });
     window.addEventListener('resize', function () { if (dialog.open) place(); });
     document.body.appendChild(dialog);
@@ -468,6 +506,7 @@
     current = (i + photos.length) % photos.length;
     var p = photos[current];
     setHash(p);
+    needsInit = true;
     // Use the optional "full" URL for the zoom view, otherwise the main image.
     var url = p.full || p.src;
     dialog.classList.add('is-loading');
@@ -489,13 +528,11 @@
     // Start by looking at the part of the photo that was clicked (the middle, for keyboard clicks).
     var r = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect();
     if (r && r.width && (ev.clientX || ev.clientY)) {
-      fx = clamp01((ev.clientX - r.left) / r.width);
-      fy = clamp01((ev.clientY - r.top) / r.height);
+      startFx = clamp01((ev.clientX - r.left) / r.width);
+      startFy = clamp01((ev.clientY - r.top) / r.height);
     } else {
-      fx = fy = 0.5;
+      startFx = startFy = 0.5;
     }
-    px = fx;
-    py = fy;
 
     show(i);
     dialog.showModal();
