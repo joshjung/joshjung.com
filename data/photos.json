@@ -253,14 +253,14 @@
 	},
 	{
 		"src": "https://joshjung.com/photos/P1176594-large.jpg",
-		"title": "",
-		"alt": "",
+		"title": "Blue heron near South Padre National Seashore, Texas",
+		"alt": "Blue heron near South Padre National Seashore, Texas",
 		"width": 3840,
 		"height": 2559,
 		"enabled": true,
 		"featured": false,
 		"categories": ["Wildlife", "Birds"],
-		"location": "",
+		"location": "Texas",
 		"collection": ""
 	},
 	{
@@ -1846,5 +1846,41 @@
 		"categories": ["Landscapes", "B&W"],
 		"location": "Texas",
 		"collection": "Big Bend Dawn"
+	},
+	{
+		"src": "https://joshjung.com/photos/_1647170-large.jpg",
+		"title": "Stanley Hotel in Estes Park, Colorado",
+		"alt": "Stanley Hotel in Estes Park, Colorado",
+		"width": 3840,
+		"height": 2160,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes", "B&W"],
+		"location": "Colorado",
+		"collection": ""
+	},
+	{
+		"src": "https://joshjung.com/photos/_1658056-large.jpg",
+		"title": "Sunset over Rocky Mountain National Park, Colorado",
+		"alt": "Sunset over Rocky Mountain National Park, Colorado",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Colorado",
+		"collection": ""
+	},
+	{
+		"src": "https://joshjung.com/photos/_1658858-large.jpg",
+		"title": "Elk in alpine tundra, Rocky Mountain National Park, Colorado",
+		"alt": "Elk in alpine tundra, Rocky Mountain National Park, Colorado",
+		"width": 3840,
+		"height": 1280,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes", "Wildlife"],
+		"location": "Colorado",
+		"collection": ""
 	}
 ]
