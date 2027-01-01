@@ -655,7 +655,7 @@
 		"height": 2559,
 		"enabled": false,
 		"featured": false,
-		"categories": [],
+		"categories": ["B&W"],
 		"location": "",
 		"collection": ""
 	},
@@ -715,7 +715,7 @@
 		"height": 1920,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "B&W"],
 		"location": "South Dakota",
 		"collection": ""
 	},
@@ -1051,7 +1051,7 @@
 		"height": 2838,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "B&W"],
 		"location": "Colorado",
 		"collection": ""
 	},
@@ -1063,7 +1063,7 @@
 		"height": 2838,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes", "Popular"],
+		"categories": ["Landscapes", "Popular", "B&W"],
 		"location": "Colorado",
 		"collection": ""
 	},
@@ -1267,7 +1267,7 @@
 		"height": 2627,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "B&W"],
 		"location": "Texas",
 		"collection": ""
 	},
@@ -1363,7 +1363,7 @@
 		"height": 2559,
 		"enabled": true,
 		"featured": false,
-		"categories": ["Landscapes"],
+		"categories": ["Landscapes", "B&W"],
 		"location": "Wyoming",
 		"collection": ""
 	},
@@ -1786,5 +1786,65 @@
 		"categories": ["Wildlife"],
 		"location": "Wyoming",
 		"collection": ""
+	},
+	{
+		"src": "https://joshjung.com/photos/_1287282-large.jpg",
+		"title": "Sunset over the Colorado River in Grand Canyon National Park, Arizona",
+		"alt": "Sunset over the Colorado River in Grand Canyon National Park, Arizona",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Arizona",
+		"collection": ""
+	},
+	{
+		"src": "https://joshjung.com/photos/_1364179-large.jpg",
+		"title": "Hiker crossing White Sands National Park, New Mexico",
+		"alt": "Hiker crossing White Sands National Park, New Mexico",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "New Mexico",
+		"collection": ""
+	},
+	{
+		"src": "https://joshjung.com/photos/_1397357-large.jpg",
+		"title": "Dawn in Big Bend National Park, Texas",
+		"alt": "Dawn in Big Bend National Park, Texas",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas",
+		"collection": "Big Bend Dawn"
+	},
+	{
+		"src": "https://joshjung.com/photos/_1397740-large.jpg",
+		"title": "Layered ridges at sunrise in Big Bend National Park, Texas",
+		"alt": "Layered ridges at sunrise in Big Bend National Park, Texas",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes"],
+		"location": "Texas",
+		"collection": "Big Bend Dawn"
+	},
+	{
+		"src": "https://joshjung.com/photos/_1485218-large.jpg",
+		"title": "Black-and-white layered ridges in Big Bend National Park, Texas",
+		"alt": "Black-and-white layered ridges in Big Bend National Park, Texas",
+		"width": 3840,
+		"height": 1920,
+		"enabled": true,
+		"featured": false,
+		"categories": ["Landscapes", "B&W"],
+		"location": "Texas",
+		"collection": "Big Bend Dawn"
 	}
 ]
