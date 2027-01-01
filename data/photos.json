@@ -1165,14 +1165,14 @@
 	},
 	{
 		"src": "https://joshjung.com/photos/_1853313-large.jpg",
-		"title": "",
-		"alt": "",
+		"title": "Teakettle mountain from Mt. Sneffels in the San Juan Mountains, Colorado",
+		"alt": "Teakettle mountain from Mt. Sneffels in the San Juan Mountains, Colorado",
 		"width": 3840,
 		"height": 2627,
-		"enabled": false,
+		"enabled": true,
 		"featured": false,
 		"categories": ["Landscapes"],
-		"location": "",
+		"location": "Colorado",
 		"collection": ""
 	},
 	{
